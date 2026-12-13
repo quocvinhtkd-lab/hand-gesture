@@ -4,7 +4,7 @@ import mediapipe as mp
 from collections import deque, Counter
 from utils import normalize
 
-model = joblib.load("models/mlp.pkl")
+model = joblib.load("models/svm.pkl")
 le = joblib.load("models/label_encoder.pkl")
 
 mp_hands = mp.solutions.hands
