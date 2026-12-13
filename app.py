@@ -74,8 +74,8 @@ while True:
         side = res.multi_handedness[0].classification[0].label
         draw.draw_landmarks(
             frame, lm, mp_hands.HAND_CONNECTIONS,
-            draw.DrawingSpec(color=(0, 255, 255), thickness=4, circle_radius=5),
-            draw.DrawingSpec(color=(255, 255, 255), thickness=3))
+            draw.DrawingSpec(color=(0, 0, 200), thickness=-1, circle_radius=9),
+            draw.DrawingSpec(color=(255, 255, 255), thickness=6))
         probs = model.predict_proba(normalize(lm.landmark, side)[None])[0]
         idx, conf = probs.argmax(), probs.max()
         history.append(le.classes_[idx] if conf > CONF_TH else "unknown")
